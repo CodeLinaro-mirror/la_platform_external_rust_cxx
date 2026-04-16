@@ -15,6 +15,7 @@ third_party {
   identifier {
     type: "Git"
     value: "https://github.com/dtolnay/cxx.git"
-    version: "1.0.189"
+    version: "6c3e01d9cea29f87cb48a51bb0c17f093b210a7d"
+    closest_version: "1.0.189"
   }
 }
