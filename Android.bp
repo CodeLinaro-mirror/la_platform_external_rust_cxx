@@ -122,3 +122,21 @@ genrule {
     cmd: "$(location cxxbridge) --header > $(out)",
     out: ["rust/cxx.h"],
 }
+
+filegroup {
+    name: "libcxxbridge_syntax_files",
+    srcs: ["syntax/**/*.rs"],
+    visibility: ["//visibility:public"],
+}
+
+filegroup {
+    name: "libcxxbridge_gen_src_files",
+    srcs: [
+        "gen/src/**/*.rs",
+        "gen/src/**/*.h",
+        "include/**/*.h",
+        "gen/lib/src/gen",
+        "gen/src/include",
+    ],
+    visibility: ["//visibility:public"],
+}
