@@ -1,8 +1,38 @@
 {
   "module_blocklist": ["demo", "libcxx", "libcxx_build", "libcxx_test_suite", "libcxxbridge_flags"],
   "package": {
-    "cxxbridge-cmd": { "device_supported": false, "host_first_multilib": true },
-    "cxx-gen": {"device_supported": false, "host_first_multilib": true}
+    "cxxbridge-cmd": {
+      "device_supported": false,
+      "host_first_multilib": true,
+      "license_text": ["LICENSE-APACHE", "LICENSE-MIT"],
+      "srcs": [
+        "src/**/*.rs",
+        "src/gen",
+        "src/syntax",
+        ":libcxxbridge_syntax_files",
+        ":libcxxbridge_gen_src_files"
+      ]
+    },
+    "cxxbridge-macro": {
+      "license_text": ["LICENSE-APACHE", "LICENSE-MIT"],
+      "srcs": [
+        "src/**/*.rs",
+        "src/syntax",
+        ":libcxxbridge_syntax_files"
+      ]
+    },
+    "cxx-gen": {
+      "device_supported": false,
+      "host_first_multilib": true,
+      "license_text": ["LICENSE-APACHE", "LICENSE-MIT"],
+      "srcs": [
+        "src/**/*.rs",
+        "src/gen",
+        "src/syntax",
+        ":libcxxbridge_syntax_files",
+        ":libcxxbridge_gen_src_files"
+      ]
+    }
   },
   "run_cargo": false
 }
